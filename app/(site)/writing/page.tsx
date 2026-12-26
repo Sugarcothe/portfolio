@@ -20,7 +20,7 @@ export default async function WritingPage() {
     "@context": "https://schema.org",
     "@type": "Blog",
     "@id": `${site.url}/writing#blog`,
-    name: `${site.name} — Writing`,
+    name: `${site.name} | Writing`,
     description: DESCRIPTION,
     url: `${site.url}/writing`,
     inLanguage: "en",

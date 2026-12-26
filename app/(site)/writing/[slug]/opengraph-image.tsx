@@ -54,7 +54,7 @@ export default async function ArticleImage({ params }: { params: Promise<{ slug:
           <div style={{ display: "flex", alignItems: "center" }}>
             <OgMonogram size={56} />
             <div style={{ display: "flex", marginLeft: 20, fontSize: 24, color: OG.muted }}>
-              {`${site.name} — Writing`}
+              {`${site.name} | Writing`}
             </div>
           </div>
 

@@ -134,7 +134,7 @@ function JobEntry({ job, index }: { job: Job; index: number }) {
       <div className="md:col-span-4 lg:col-span-3">
         <div className="md:sticky md:top-28 md:pt-7">
           <p className="font-mono text-sm text-ink">
-            {formatMonth(job.start, lang)} – {job.end ? formatMonth(job.end, lang) : t.present}
+            {formatMonth(job.start, lang)} - {job.end ? formatMonth(job.end, lang) : t.present}
           </p>
           {place ? <p className="mt-2 text-sm text-muted">{place}</p> : null}
           {current ? (

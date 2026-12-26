@@ -140,7 +140,7 @@ export function SubscribersView() {
                   <tr key={subscriber.id} className="border-b border-line transition-colors last:border-b-0 hover:bg-sunken/60">
                     <td className="max-w-0 truncate px-6 py-3.5 font-medium sm:max-w-none">{subscriber.email}</td>
                     <td className="whitespace-nowrap px-6 py-3.5 text-right font-mono text-xs tabular-nums text-muted">
-                      {subscriber.subscribedAt ? formatDate(subscriber.subscribedAt.slice(0, 10), "en") : "—"}
+                      {subscriber.subscribedAt ? formatDate(subscriber.subscribedAt.slice(0, 10), "en") : "-"}
                     </td>
                   </tr>
                 ))}

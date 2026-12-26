@@ -31,7 +31,7 @@ export const de: Dict = {
 
   // Hero
   availability: "Verfügbar für neue Projekte",
-  heroTitle: "Ich baue *zuverlässige* Software, die skaliert — von der Architektur bis in die Produktion.",
+  heroTitle: "Ich baue *zuverlässige* Software, die skaliert, von der Architektur bis in die Produktion.",
   heroIntro:
     "Senior Full-Stack Engineer mit über {years} Jahren Erfahrung in Konzeption, Entwicklung und Betrieb von Webplattformen für Teams im Vereinigten Königreich, in Irland und in Nigeria.",
   viewWork: "Meine Arbeiten ansehen",
@@ -49,7 +49,7 @@ export const de: Dict = {
   aboutMe: "Über mich",
   aboutTitle: "Software, die in der Produktion *hält*.",
   aboutDescription1:
-    "Mit über {years} Jahren Erfahrung in Softwareentwicklung und Infrastrukturoptimierung baue ich zuverlässige, skalierbare Systeme, die echte geschäftliche Probleme lösen. Meine Arbeit umfasst Systemdesign, Entwicklung, Deployment und Wartung — mit besonderem Augenmerk auf Performance, Sicherheit und langfristige Wartbarkeit.",
+    "Mit über {years} Jahren Erfahrung in Softwareentwicklung und Infrastrukturoptimierung baue ich zuverlässige, skalierbare Systeme, die echte geschäftliche Probleme lösen. Meine Arbeit umfasst Systemdesign, Entwicklung, Deployment und Wartung, mit besonderem Augenmerk auf Performance, Sicherheit und langfristige Wartbarkeit.",
   aboutDescription2:
     "Ich bin versiert in Automatisierung, Cloud-Technologien und CI/CD-Praktiken und nutze sie, um Liefergeschwindigkeit und Betriebssicherheit zu verbessern. Ich arbeite gern teamübergreifend, übersetze Geschäftsanforderungen in robuste technische Lösungen und baue mit Leidenschaft resiliente Systeme, mit denen Organisationen effizient wachsen können.",
   highlights: "Highlights",
@@ -62,7 +62,7 @@ export const de: Dict = {
   selectedWork: "Ausgewählte Arbeiten",
   workTitle: "Produkte, die ich *gebaut* und ausgeliefert habe.",
   projectsIntro:
-    "Von KI-gestützten Eventplattformen bis zu Umfragesystemen — Live-Produkte für Kunden im Vereinigten Königreich, in Irland und in Nigeria.",
+    "Von KI-gestützten Eventplattformen bis zu Umfragesystemen, Live-Produkte für Kunden im Vereinigten Königreich, in Irland und in Nigeria.",
   visitSite: "Website besuchen",
   allProjects: "Alle Projekte",
   featured: "Im Fokus",
@@ -77,7 +77,7 @@ export const de: Dict = {
   howICanHelp: "Wie ich helfen kann",
   servicesTitle: "Senior Engineering, *von A bis Z*.",
   servicesIntro:
-    "Praktische Unterstützung über den gesamten Lebenszyklus — Strategie, Architektur, Umsetzung und Betrieb.",
+    "Praktische Unterstützung über den gesamten Lebenszyklus: Strategie, Architektur, Umsetzung und Betrieb.",
   service1: "Technische Architektur & strategische Planung",
   service1_desc: "Roadmaps und Systementwürfe, die heutiges Tempo mit der Skalierung von morgen vereinen.",
   service2: "Engineering-Führung & Team-Mentoring",
@@ -142,7 +142,7 @@ export const de: Dict = {
 
   // Work page
   workPageTitle: "Eine Bilanz voller *Releases*.",
-  workIntro: "{years} Jahre Software konzipieren, entwickeln und betreiben — und anderen beibringen, dasselbe zu tun.",
+  workIntro: "{years} Jahre Software konzipieren, entwickeln und betreiben, und anderen beibringen, dasselbe zu tun.",
   workExperienceTitle: "Erfahrung",
   liveProjects: "Live-Projekte",
   certificates: "Zertifizierungen",
@@ -166,11 +166,11 @@ export const de: Dict = {
   allArticles: "Alle Artikel",
   minRead: "{n} Min. Lesezeit",
   readMore: "Artikel lesen",
-  noArticles: "Noch keine Artikel veröffentlicht — abonnieren Sie unten, um vom ersten zu erfahren.",
+  noArticles: "Noch keine Artikel veröffentlicht. Abonnieren Sie unten, um vom ersten zu erfahren.",
   viewMoreArticles: "Weitere Artikel anzeigen",
   newsletterTitle: "Newsletter",
   newsletterDescription: "Erhalten Sie eine Nachricht, wenn ich neue Artikel veröffentliche.",
-  newsletterNote: "Kein Spam — nur neue Artikel.",
+  newsletterNote: "Kein Spam, nur neue Artikel.",
   emailPlaceholder: "Ihre E-Mail-Adresse",
   subscribe: "Abonnieren",
   subscribing: "Wird abonniert…",
@@ -195,7 +195,7 @@ export const de: Dict = {
   // Contact
   contactTitle: "Kontakt",
   contactHeadline: "Lassen Sie uns *gemeinsam* etwas bauen.",
-  contactIntro: "Buchen Sie ein Gespräch oder schreiben Sie mir — erzählen Sie von Ihrem Produkt, Ihrem Team und Ihrem Bedarf.",
+  contactIntro: "Buchen Sie ein Gespräch oder schreiben Sie mir. Erzählen Sie von Ihrem Produkt, Ihrem Team und Ihrem Bedarf.",
   getInTouch: "Kontakt aufnehmen",
   bookMeeting: "Termin buchen",
   bookCallDesc: "Ein 30-minütiges Gespräch über Ihr Projekt, Ihren Zeitplan und Ihre Ziele.",
@@ -228,7 +228,7 @@ export const de: Dict = {
   ctaText: "Erzählen Sie mir, was Sie bauen. Ein kurzes Gespräch genügt meist, um gemeinsam die nächsten Schritte festzulegen.",
 
   // Footer
-  footerTagline: "Zuverlässige, skalierbare Software aus Lagos — remote im Einsatz für Teams überall auf der Welt.",
+  footerTagline: "Zuverlässige, skalierbare Software aus Lagos, remote im Einsatz für Teams überall auf der Welt.",
   footerPages: "Seiten",
 
   // Not found

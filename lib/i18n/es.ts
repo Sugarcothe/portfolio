@@ -31,7 +31,7 @@ export const es: Dict = {
 
   // Hero
   availability: "Disponible para nuevos proyectos",
-  heroTitle: "Construyo software *fiable* que escala — de la arquitectura a producción.",
+  heroTitle: "Construyo software *fiable* que escala, de la arquitectura a producción.",
   heroIntro:
     "Ingeniero full-stack sénior con más de {years} años de experiencia diseñando, construyendo y operando plataformas web para equipos en el Reino Unido, Irlanda y Nigeria.",
   viewWork: "Ver mi trabajo",
@@ -62,7 +62,7 @@ export const es: Dict = {
   selectedWork: "Trabajo seleccionado",
   workTitle: "Productos que he *creado* y lanzado.",
   projectsIntro:
-    "Desde plataformas de eventos con IA hasta sistemas de encuestas — productos en producción para clientes en el Reino Unido, Irlanda y Nigeria.",
+    "Desde plataformas de eventos con IA hasta sistemas de encuestas, productos en producción para clientes en el Reino Unido, Irlanda y Nigeria.",
   visitSite: "Visitar sitio",
   allProjects: "Todos los proyectos",
   featured: "Destacado",
@@ -77,7 +77,7 @@ export const es: Dict = {
   howICanHelp: "Cómo puedo ayudar",
   servicesTitle: "Ingeniería sénior, *de principio a fin*.",
   servicesIntro:
-    "Apoyo práctico en todo el ciclo de vida — estrategia, arquitectura, entrega y operaciones.",
+    "Apoyo práctico en todo el ciclo de vida: estrategia, arquitectura, entrega y operaciones.",
   service1: "Arquitectura técnica y planificación estratégica",
   service1_desc: "Hojas de ruta y diseños de sistemas que equilibran la velocidad de hoy con la escala de mañana.",
   service2: "Liderazgo de ingeniería y mentoría de equipos",
@@ -142,7 +142,7 @@ export const es: Dict = {
 
   // Work page
   workPageTitle: "Una trayectoria de *entregas*.",
-  workIntro: "{years} años diseñando, construyendo y operando software — y enseñando a otros a hacerlo.",
+  workIntro: "{years} años diseñando, construyendo y operando software, y enseñando a otros a hacerlo.",
   workExperienceTitle: "Experiencia",
   liveProjects: "Proyectos en producción",
   certificates: "Certificaciones",
@@ -166,11 +166,11 @@ export const es: Dict = {
   allArticles: "Todos los artículos",
   minRead: "{n} min de lectura",
   readMore: "Leer artículo",
-  noArticles: "Aún no hay artículos publicados — suscríbete abajo para enterarte del primero.",
+  noArticles: "Aún no hay artículos publicados. Suscríbete abajo para enterarte del primero.",
   viewMoreArticles: "Ver más artículos",
   newsletterTitle: "Boletín",
   newsletterDescription: "Recibe un aviso cuando publique nuevos artículos.",
-  newsletterNote: "Sin spam — solo artículos nuevos.",
+  newsletterNote: "Sin spam, solo artículos nuevos.",
   emailPlaceholder: "Tu correo electrónico",
   subscribe: "Suscribirse",
   subscribing: "Suscribiendo…",
@@ -195,7 +195,7 @@ export const es: Dict = {
   // Contact
   contactTitle: "Contacto",
   contactHeadline: "Construyamos algo *juntos*.",
-  contactIntro: "Reserva una llamada o envía un mensaje — cuéntame sobre tu producto, tu equipo y lo que necesitas.",
+  contactIntro: "Reserva una llamada o envía un mensaje. Cuéntame sobre tu producto, tu equipo y lo que necesitas.",
   getInTouch: "Ponte en contacto",
   bookMeeting: "Reservar una reunión",
   bookCallDesc: "Una llamada de 30 minutos para hablar de tu proyecto, plazos y objetivos.",
@@ -228,7 +228,7 @@ export const es: Dict = {
   ctaText: "Cuéntame qué estás construyendo. Una breve llamada suele bastar para trazar juntos los próximos pasos.",
 
   // Footer
-  footerTagline: "Construyo software fiable y escalable desde Lagos — trabajando en remoto con equipos de cualquier lugar.",
+  footerTagline: "Construyo software fiable y escalable desde Lagos, trabajando en remoto con equipos de cualquier lugar.",
   footerPages: "Páginas",
 
   // Not found

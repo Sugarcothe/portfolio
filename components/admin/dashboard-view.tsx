@@ -47,7 +47,7 @@ function figure(n: number): string {
 
 function value<T>(state: Resource<T>, pick: (data: T) => number): string | null {
   if (state.status === "loading") return null;
-  if (state.status === "error") return "—";
+  if (state.status === "error") return "-";
   return figure(pick(state.data));
 }
 

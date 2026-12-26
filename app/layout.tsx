@@ -28,12 +28,12 @@ const serif = Instrument_Serif({
 
 // A function rather than a constant, so the years of experience stay current.
 export async function generateMetadata(): Promise<Metadata> {
-  const title = `${site.name} — ${site.role}`;
+  const title = `${site.name} | ${site.role}`;
   const description = siteDescription();
 
   return {
     metadataBase: new URL(site.url),
-    title: { default: title, template: `%s — ${site.name}` },
+    title: { default: title, template: `%s | ${site.name}` },
     description,
     applicationName: site.name,
     keywords: [

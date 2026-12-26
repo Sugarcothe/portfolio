@@ -35,7 +35,7 @@ export const en = {
 
   // Hero
   availability: "Available for new projects",
-  heroTitle: "I build *reliable* software that scales — from architecture to production.",
+  heroTitle: "I build *reliable* software that scales, from architecture to production.",
   heroIntro:
     "Senior full-stack engineer with {years}+ years of experience designing, building and running web platforms for teams in the UK, Ireland and Nigeria.",
   viewWork: "View my work",
@@ -66,7 +66,7 @@ export const en = {
   selectedWork: "Selected work",
   workTitle: "Products I’ve *built* and shipped.",
   projectsIntro:
-    "From AI-powered event platforms to polling systems — live products for clients in the UK, Ireland and Nigeria.",
+    "From AI-powered event platforms to polling systems, live products for clients in the UK, Ireland and Nigeria.",
   visitSite: "Visit site",
   allProjects: "All projects",
   featured: "Featured",
@@ -81,7 +81,7 @@ export const en = {
   howICanHelp: "How I can help",
   servicesTitle: "Senior engineering, *end to end*.",
   servicesIntro:
-    "Hands-on support across the whole lifecycle — strategy, architecture, delivery and operations.",
+    "Hands-on support across the whole lifecycle: strategy, architecture, delivery and operations.",
   service1: "Technical Architecture & Strategic Planning",
   service1_desc: "Roadmaps and system designs that balance speed today with scale tomorrow.",
   service2: "Engineering Leadership & Team Mentorship",
@@ -146,7 +146,7 @@ export const en = {
 
   // Work page
   workPageTitle: "A track record of *shipping*.",
-  workIntro: "{years} years of designing, building and running software — and teaching others to do the same.",
+  workIntro: "{years} years of designing, building and running software, and teaching others to do the same.",
   workExperienceTitle: "Experience",
   liveProjects: "Live projects",
   certificates: "Certifications",
@@ -170,11 +170,11 @@ export const en = {
   allArticles: "All articles",
   minRead: "{n} min read",
   readMore: "Read article",
-  noArticles: "No articles published yet — subscribe below to hear about the first one.",
+  noArticles: "No articles published yet. Subscribe below to hear about the first one.",
   viewMoreArticles: "Show more articles",
   newsletterTitle: "Newsletter",
   newsletterDescription: "Get notified when I publish new articles.",
-  newsletterNote: "No spam — only new articles.",
+  newsletterNote: "No spam, only new articles.",
   emailPlaceholder: "Enter your email",
   subscribe: "Subscribe",
   subscribing: "Subscribing…",
@@ -199,7 +199,7 @@ export const en = {
   // Contact
   contactTitle: "Contact",
   contactHeadline: "Let’s build something *together*.",
-  contactIntro: "Book a call or send a message — tell me about your product, your team and what you need.",
+  contactIntro: "Book a call or send a message. Tell me about your product, your team and what you need.",
   getInTouch: "Get in touch",
   bookMeeting: "Book a meeting",
   bookCallDesc: "A 30-minute call to talk through your project, timeline and goals.",
@@ -232,7 +232,7 @@ export const en = {
   ctaText: "Tell me what you’re building. A short call is usually enough to map out the next steps together.",
 
   // Footer
-  footerTagline: "Building reliable, scalable software from Lagos — working remotely with teams anywhere.",
+  footerTagline: "Building reliable, scalable software from Lagos, working remotely with teams anywhere.",
   footerPages: "Pages",
 
   // Not found

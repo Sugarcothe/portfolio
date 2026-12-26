@@ -1,4 +1,4 @@
-# Valentine Eze — portfolio
+# Valentine Eze | portfolio
 
 The personal site of Valentine Eze, Senior Full-Stack Engineer: home, work history, writing (a blog with a newsletter and an RSS feed) and contact. It has a private admin area for posts and subscribers.
 

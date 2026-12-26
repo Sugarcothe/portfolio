@@ -12,18 +12,18 @@ export const OG_IMAGE = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: `${site.name} — ${site.role}`,
+  alt: `${site.name} | ${site.role}`,
 };
 
-export const DEFAULT_TITLE = `${site.name} — ${site.role}`;
+export const DEFAULT_TITLE = `${site.name} | ${site.role}`;
 
 /** The RSS feed of articles, served by app/(site)/writing/feed.xml/route.ts. */
-export const FEED = { url: "/writing/feed.xml", title: `${site.name} — Writing` };
+export const FEED = { url: "/writing/feed.xml", title: `${site.name} | Writing` };
 
 type OgImage = { url: string; width?: number; height?: number; alt?: string };
 
 type PageMetadataInput = {
-  /** Page title; the root layout adds " — Valentine Eze". Omit for the home page. */
+  /** Page title; the root layout adds " | Valentine Eze". Omit for the home page. */
   title?: string;
   description: string;
   /** Path of the page, e.g. "/writing". Used for the canonical URL. */
@@ -55,7 +55,7 @@ export function pageMetadata({
   modifiedTime,
   noindex,
 }: PageMetadataInput): Metadata {
-  const socialTitle = title ? `${title} — ${site.name}` : DEFAULT_TITLE;
+  const socialTitle = title ? `${title} | ${site.name}` : DEFAULT_TITLE;
   const socialImages = ownImageFile ? null : images?.length ? images : [OG_IMAGE];
   return {
     ...(title ? { title } : {}),

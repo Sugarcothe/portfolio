@@ -177,7 +177,7 @@ function Portrait() {
         />
         <div className="absolute inset-x-0 bottom-0 h-[91%]">
           <Image
-            src="/images/portrait.webp"
+            src="/images/portrait2.webp"
             alt={t.portraitAlt}
             fill
             preload
@@ -461,7 +461,7 @@ function Experience() {
                   className="group grid gap-2 py-6 sm:py-7 md:grid-cols-12 md:items-center md:gap-6"
                 >
                   <span className="font-mono text-xs uppercase tracking-[0.08em] text-subtle md:col-span-3">
-                    {formatMonth(job.start, lang)} – {job.end ? formatMonth(job.end, lang) : t.present}
+                    {formatMonth(job.start, lang)} - {job.end ? formatMonth(job.end, lang) : t.present}
                   </span>
                   <span className="text-xl font-medium tracking-tight transition-colors duration-300 group-hover:text-accent-ink sm:text-2xl md:col-span-5">
                     {job.role}

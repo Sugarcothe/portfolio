@@ -31,7 +31,7 @@ export const fr: Dict = {
 
   // Hero
   availability: "Disponible pour de nouveaux projets",
-  heroTitle: "Je conçois des logiciels *fiables* qui passent à l’échelle — de l’architecture à la production.",
+  heroTitle: "Je conçois des logiciels *fiables* qui passent à l’échelle, de l’architecture à la production.",
   heroIntro:
     "Ingénieur full-stack senior avec plus de {years} ans d’expérience dans la conception, le développement et l’exploitation de plateformes web pour des équipes au Royaume-Uni, en Irlande et au Nigeria.",
   viewWork: "Voir mes travaux",
@@ -62,7 +62,7 @@ export const fr: Dict = {
   selectedWork: "Travaux choisis",
   workTitle: "Des produits que j’ai *conçus* et livrés.",
   projectsIntro:
-    "Des plateformes événementielles dopées à l’IA aux systèmes de sondage — des produits en ligne pour des clients au Royaume-Uni, en Irlande et au Nigeria.",
+    "Des plateformes événementielles dopées à l’IA aux systèmes de sondage, des produits en ligne pour des clients au Royaume-Uni, en Irlande et au Nigeria.",
   visitSite: "Voir le site",
   allProjects: "Tous les projets",
   featured: "À la une",
@@ -77,7 +77,7 @@ export const fr: Dict = {
   howICanHelp: "Comment je peux aider",
   servicesTitle: "Une ingénierie senior, *de bout en bout*.",
   servicesIntro:
-    "Un accompagnement concret sur tout le cycle de vie — stratégie, architecture, livraison et exploitation.",
+    "Un accompagnement concret sur tout le cycle de vie : stratégie, architecture, livraison et exploitation.",
   service1: "Architecture technique et planification stratégique",
   service1_desc: "Des feuilles de route et des architectures qui concilient la vitesse d’aujourd’hui et l’échelle de demain.",
   service2: "Leadership technique et mentorat d’équipe",
@@ -142,7 +142,7 @@ export const fr: Dict = {
 
   // Work page
   workPageTitle: "Un parcours fait de *livraisons*.",
-  workIntro: "{years} ans à concevoir, développer et exploiter des logiciels — et à apprendre aux autres à le faire.",
+  workIntro: "{years} ans à concevoir, développer et exploiter des logiciels, et à apprendre aux autres à le faire.",
   workExperienceTitle: "Expérience",
   liveProjects: "Projets en ligne",
   certificates: "Certifications",
@@ -166,11 +166,11 @@ export const fr: Dict = {
   allArticles: "Tous les articles",
   minRead: "{n} min de lecture",
   readMore: "Lire l’article",
-  noArticles: "Aucun article publié pour l’instant — abonnez-vous ci-dessous pour être averti du premier.",
+  noArticles: "Aucun article publié pour l’instant. Abonnez-vous ci-dessous pour être averti du premier.",
   viewMoreArticles: "Voir plus d’articles",
   newsletterTitle: "Newsletter",
   newsletterDescription: "Soyez averti dès que je publie un nouvel article.",
-  newsletterNote: "Pas de spam — uniquement les nouveaux articles.",
+  newsletterNote: "Pas de spam, uniquement les nouveaux articles.",
   emailPlaceholder: "Votre adresse e-mail",
   subscribe: "S’abonner",
   subscribing: "Abonnement…",
@@ -195,7 +195,7 @@ export const fr: Dict = {
   // Contact
   contactTitle: "Contact",
   contactHeadline: "Construisons quelque chose *ensemble*.",
-  contactIntro: "Réservez un appel ou envoyez un message — parlez-moi de votre produit, de votre équipe et de vos besoins.",
+  contactIntro: "Réservez un appel ou envoyez un message. Parlez-moi de votre produit, de votre équipe et de vos besoins.",
   getInTouch: "Prendre contact",
   bookMeeting: "Réserver un rendez-vous",
   bookCallDesc: "Un appel de 30 minutes pour parler de votre projet, de vos délais et de vos objectifs.",
@@ -228,7 +228,7 @@ export const fr: Dict = {
   ctaText: "Dites-moi ce que vous construisez. Un court appel suffit souvent pour définir ensemble les prochaines étapes.",
 
   // Footer
-  footerTagline: "Des logiciels fiables et évolutifs, conçus depuis Lagos — en télétravail avec des équipes du monde entier.",
+  footerTagline: "Des logiciels fiables et évolutifs, conçus depuis Lagos, en télétravail avec des équipes du monde entier.",
   footerPages: "Pages",
 
   // Not found

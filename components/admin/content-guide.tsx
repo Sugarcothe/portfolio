@@ -144,9 +144,9 @@ export function ContentGuide() {
           </p>
         </Guide>
 
-        <Guide icon={Images} title="Images" file="public/images/" facts={["portrait.webp", "avatar.webp", "portrait-og.png"]}>
+        <Guide icon={Images} title="Images" file="public/images/" facts={["portrait2.webp", "avatar.webp", "portrait-og.png"]}>
           <p>
-            <Path>portrait.webp</Path> is on the home page, <Path>avatar.webp</Path> beside each article, and{" "}
+            <Path>portrait2.webp</Path> is on the home page, <Path>avatar.webp</Path> beside each article, and{" "}
             <Path>portrait-og.png</Path> in link previews. Replace a file with one of the same name and shape.
           </p>
         </Guide>

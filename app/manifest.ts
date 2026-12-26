@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${site.name} — ${site.role}`,
+    name: `${site.name} | ${site.role}`,
     short_name: site.name,
     description: `Work, writing and contact details of ${site.name}, ${site.role}.`,
     start_url: "/",
