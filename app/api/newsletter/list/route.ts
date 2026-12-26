@@ -1,22 +1,21 @@
-import { NextRequest, NextResponse } from 'next/server';
-import clientPromise from '../../../../lib/mongodb';
-import jwt from 'jsonwebtoken';
+import { NextResponse } from "next/server";
+import { serverError, unauthorized, verifyAdmin } from "@/lib/auth";
+import { serviceUnavailable } from "@/lib/http";
+import { getSubscribersDb, isDatabaseConfigured } from "@/lib/mongodb";
+import { SUBSCRIBERS_COLLECTION } from "@/lib/newsletter";
 
-export async function GET(request: NextRequest) {
+export async function GET(request: Request) {
+  if (!verifyAdmin(request)) return unauthorized();
+  if (!isDatabaseConfigured()) return serviceUnavailable("The database is not configured.");
+
   try {
-    const token = request.headers.get('authorization')?.replace('Bearer ', '');
-    if (!token) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
-    jwt.verify(token, process.env.JWT_SECRET!);
-    
-    const client = await clientPromise;
-    const db = client.db();
-    const subscribers = await db.collection('subscribers').find({ active: true }).sort({ subscribedAt: -1 }).toArray();
-
+    const subscribers = await (await getSubscribersDb())
+      .collection(SUBSCRIBERS_COLLECTION)
+      .find({ active: true })
+      .sort({ subscribedAt: -1 })
+      .toArray();
     return NextResponse.json({ subscribers });
-  } catch (error) {
-    return NextResponse.json({ error: 'Failed to fetch subscribers' }, { status: 500 });
+  } catch {
+    return serverError();
   }
 }

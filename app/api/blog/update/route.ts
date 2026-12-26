@@ -1,29 +1,33 @@
 import { NextResponse } from "next/server";
-import { ObjectId } from "mongodb";
-import clientPromise from "@/lib/mongodb";
+import { BLOG_COLLECTION } from "@/lib/blog";
+import { parseBlogInput, revalidateBlog } from "@/lib/blog-admin";
+import { serverError, unauthorized, verifyAdmin } from "@/lib/auth";
+import { badRequest, notFound, readJsonObject, serviceUnavailable } from "@/lib/http";
+import { getDb, isDatabaseConfigured, toObjectId } from "@/lib/mongodb";
 
 export async function PUT(request: Request) {
+  if (!verifyAdmin(request)) return unauthorized();
+  if (!isDatabaseConfigured()) return serviceUnavailable("The database is not configured.");
+
+  const body = await readJsonObject(request);
+  if (!body) return badRequest("Invalid request body.");
+  const _id = toObjectId(body.id);
+  if (!_id) return badRequest("Invalid blog id.");
+  const input = parseBlogInput(body);
+  if ("error" in input) return badRequest(input.error);
+
   try {
-    const { id, title, slug, excerpt, content, date, imageUrl } = await request.json();
+    const blogs = (await getDb()).collection(BLOG_COLLECTION);
+    const existing = await blogs.findOne({ _id }, { projection: { slug: 1 } });
+    if (!existing) return notFound("Blog not found");
 
-    if (!id || !title || !slug || !excerpt || !content || !date) {
-      return NextResponse.json({ error: "All fields required" }, { status: 400 });
-    }
+    const clash = await blogs.findOne({ slug: input.slug, _id: { $ne: _id } }, { projection: { _id: 1 } });
+    if (clash) return badRequest("Slug already exists");
 
-    const client = await clientPromise;
-    const db = client.db("myprofilexyz");
-    
-    const result = await db.collection("blogs").updateOne(
-      { _id: new ObjectId(id) },
-      { $set: { title, slug, excerpt, content, date, imageUrl: imageUrl || null, updatedAt: new Date() } }
-    );
-
-    if (result.matchedCount === 0) {
-      return NextResponse.json({ error: "Blog not found" }, { status: 404 });
-    }
-
-    return NextResponse.json({ message: "Blog updated" }, { status: 200 });
-  } catch (error) {
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    await blogs.updateOne({ _id }, { $set: { ...input, updatedAt: new Date() } });
+    revalidateBlog(typeof existing.slug === "string" ? existing.slug : null, input.slug);
+    return NextResponse.json({ message: "Blog updated", slug: input.slug });
+  } catch {
+    return serverError();
   }
 }

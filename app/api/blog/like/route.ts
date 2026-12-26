@@ -1,31 +1,30 @@
 import { NextResponse } from "next/server";
-import { ObjectId } from "mongodb";
-import clientPromise from "@/lib/mongodb";
+import { revalidatePath } from "next/cache";
+import { BLOG_COLLECTION } from "@/lib/blog";
+import { serverError } from "@/lib/auth";
+import { badRequest, notFound, readJsonObject, serviceUnavailable } from "@/lib/http";
+import { getDb, isDatabaseConfigured, toObjectId } from "@/lib/mongodb";
 
 export async function POST(request: Request) {
+  if (!isDatabaseConfigured()) return serviceUnavailable("Likes are not available right now.");
+
+  const body = await readJsonObject(request);
+  const _id = toObjectId(body?.blogId);
+  if (!_id) return badRequest("Invalid blog id.");
+
   try {
-    const { blogId } = await request.json();
+    const blog = await (await getDb())
+      .collection(BLOG_COLLECTION)
+      .findOneAndUpdate(
+        { _id },
+        { $inc: { likes: 1 } },
+        { returnDocument: "after", projection: { likes: 1, slug: 1 } },
+      );
+    if (!blog) return notFound("Blog not found");
 
-    if (!blogId) {
-      return NextResponse.json({ error: "Blog ID required" }, { status: 400 });
-    }
-
-    const client = await clientPromise;
-    const db = client.db("myprofilexyz");
-    
-    const result = await db.collection("blogs").updateOne(
-      { _id: new ObjectId(blogId) },
-      { $inc: { likes: 1 } }
-    );
-
-    if (result.matchedCount === 0) {
-      return NextResponse.json({ error: "Blog not found" }, { status: 404 });
-    }
-
-    const blog = await db.collection("blogs").findOne({ _id: new ObjectId(blogId) });
-    
-    return NextResponse.json({ likes: blog?.likes || 0 }, { status: 200 });
-  } catch (error) {
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    if (typeof blog.slug === "string" && blog.slug) revalidatePath(`/writing/${blog.slug}`);
+    return NextResponse.json({ likes: typeof blog.likes === "number" ? blog.likes : 0 });
+  } catch {
+    return serverError();
   }
 }

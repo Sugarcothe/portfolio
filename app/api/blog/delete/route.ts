@@ -1,26 +1,27 @@
 import { NextResponse } from "next/server";
-import { ObjectId } from "mongodb";
-import clientPromise from "@/lib/mongodb";
+import { BLOG_COLLECTION } from "@/lib/blog";
+import { revalidateBlog } from "@/lib/blog-admin";
+import { serverError, unauthorized, verifyAdmin } from "@/lib/auth";
+import { badRequest, notFound, readJsonObject, serviceUnavailable } from "@/lib/http";
+import { getDb, isDatabaseConfigured, toObjectId } from "@/lib/mongodb";
 
 export async function DELETE(request: Request) {
+  if (!verifyAdmin(request)) return unauthorized();
+  if (!isDatabaseConfigured()) return serviceUnavailable("The database is not configured.");
+
+  const body = await readJsonObject(request);
+  const _id = toObjectId(body?.id);
+  if (!_id) return badRequest("Invalid blog id.");
+
   try {
-    const { id } = await request.json();
+    const deleted = await (await getDb())
+      .collection(BLOG_COLLECTION)
+      .findOneAndDelete({ _id }, { projection: { slug: 1 } });
+    if (!deleted) return notFound("Blog not found");
 
-    if (!id) {
-      return NextResponse.json({ error: "Blog ID required" }, { status: 400 });
-    }
-
-    const client = await clientPromise;
-    const db = client.db("myprofilexyz");
-    
-    const result = await db.collection("blogs").deleteOne({ _id: new ObjectId(id) });
-
-    if (result.deletedCount === 0) {
-      return NextResponse.json({ error: "Blog not found" }, { status: 404 });
-    }
-
-    return NextResponse.json({ message: "Blog deleted" }, { status: 200 });
-  } catch (error) {
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    revalidateBlog(typeof deleted.slug === "string" ? deleted.slug : null);
+    return NextResponse.json({ message: "Blog deleted" });
+  } catch {
+    return serverError();
   }
 }

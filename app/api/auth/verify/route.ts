@@ -1,29 +1,28 @@
 import { NextResponse } from "next/server";
-import jwt from "jsonwebtoken";
-import clientPromise from "@/lib/mongodb";
-import { ObjectId } from "mongodb";
+import { getBearerToken, serverError, verifyToken } from "@/lib/auth";
+import { readJsonObject, str } from "@/lib/http";
+import { getDb, isDatabaseConfigured, toObjectId } from "@/lib/mongodb";
+
+function invalid() {
+  return NextResponse.json({ error: "Invalid token" }, { status: 401 });
+}
 
 export async function POST(request: Request) {
-  try {
-    const { token } = await request.json();
+  const body = await readJsonObject(request);
+  const token = str(body?.token) || getBearerToken(request) || "";
+  const claims = verifyToken(token);
+  if (!claims) return invalid();
 
-    if (!token) {
-      return NextResponse.json({ error: "Token required" }, { status: 401 });
+  if (isDatabaseConfigured()) {
+    try {
+      const _id = toObjectId(claims.userId);
+      const user = _id ? await (await getDb()).collection("users").findOne({ _id }, { projection: { _id: 1 } }) : null;
+      // The account was removed after the token was issued.
+      if (!user) return invalid();
+    } catch {
+      return serverError();
     }
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as { userId: string; email: string };
-    
-    const client = await clientPromise;
-    const db = client.db("myprofilexyz");
-    
-    const user = await db.collection("users").findOne({ _id: new ObjectId(decoded.userId) });
-    
-    if (!user) {
-      return NextResponse.json({ error: "Invalid token" }, { status: 401 });
-    }
-
-    return NextResponse.json({ valid: true, user: { id: user._id, email: user.email } }, { status: 200 });
-  } catch (error) {
-    return NextResponse.json({ error: "Invalid token" }, { status: 401 });
   }
+
+  return NextResponse.json({ valid: true, user: { id: claims.userId, email: claims.email } });
 }

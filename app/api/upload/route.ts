@@ -1,76 +1,43 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { v2 as cloudinary } from 'cloudinary';
-import jwt from 'jsonwebtoken';
+import { NextResponse } from "next/server";
+import { v2 as cloudinary } from "cloudinary";
+import { serverError, unauthorized, verifyAdmin } from "@/lib/auth";
+import { badRequest, serviceUnavailable } from "@/lib/http";
 
-export async function POST(request: NextRequest) {
+const MAX_BYTES = 5 * 1024 * 1024;
+const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"]);
+
+/** Uploads a cover image to Cloudinary for the admin editor. */
+export async function POST(request: Request) {
+  if (!verifyAdmin(request)) return unauthorized();
+
+  const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+  const apiKey = process.env.CLOUDINARY_API_KEY;
+  const apiSecret = process.env.CLOUDINARY_API_SECRET;
+  if (!cloudName || !apiKey || !apiSecret) return serviceUnavailable("Image uploads are not configured.");
+
+  let form: FormData;
   try {
-    console.log('Upload API called');
-    
-    const token = request.headers.get('authorization')?.replace('Bearer ', '');
-    if (!token) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    form = await request.formData();
+  } catch {
+    return badRequest("Invalid form data.");
+  }
 
-    jwt.verify(token, process.env.JWT_SECRET!);
-    console.log('Token verified');
+  const file = form.get("file");
+  if (!(file instanceof File)) return badRequest("No file provided");
+  if (!ALLOWED_TYPES.has(file.type)) return badRequest("Use a JPEG, PNG, WebP, GIF or AVIF image.");
+  if (file.size > MAX_BYTES) return badRequest("The image must be 5 MB or smaller.");
 
-    const formData = await request.formData();
-    const file = formData.get('file') as File;
+  cloudinary.config({ cloud_name: cloudName, api_key: apiKey, api_secret: apiSecret, secure: true });
 
-    if (!file) {
-      return NextResponse.json({ error: 'No file provided' }, { status: 400 });
-    }
-
-    console.log('File received:', file.name, file.size, file.type);
-
-    // Check file size (max 5MB)
-    if (file.size > 5 * 1024 * 1024) {
-      return NextResponse.json({ error: 'File too large. Max size is 5MB' }, { status: 400 });
-    }
-
-    // Check file type
-    if (!file.type.startsWith('image/')) {
-      return NextResponse.json({ error: 'Only image files are allowed' }, { status: 400 });
-    }
-
-    // Configure Cloudinary
-    cloudinary.config({
-      cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
-      api_key: process.env.CLOUDINARY_API_KEY,
-      api_secret: process.env.CLOUDINARY_API_SECRET,
+  try {
+    const data = Buffer.from(await file.arrayBuffer()).toString("base64");
+    const result = await cloudinary.uploader.upload(`data:${file.type};base64,${data}`, {
+      folder: "blog-images",
+      resource_type: "image",
+      transformation: [{ width: 1200, height: 630, crop: "limit" }],
     });
-
-    console.log('Cloudinary config:', {
-      cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
-      api_key: process.env.CLOUDINARY_API_KEY ? 'Set' : 'Missing',
-      api_secret: process.env.CLOUDINARY_API_SECRET ? 'Set' : 'Missing'
-    });
-
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-    
-    console.log('Starting Cloudinary upload...');
-
-    const result = await cloudinary.uploader.upload(
-      `data:${file.type};base64,${buffer.toString('base64')}`,
-      {
-        folder: 'blog-images',
-        resource_type: 'auto',
-        transformation: [{ width: 1200, height: 630, crop: 'limit' }]
-      }
-    );
-
-    console.log('Upload successful:', result.secure_url);
-
-    return NextResponse.json({ 
-      url: result.secure_url,
-      public_id: result.public_id 
-    });
-  } catch (error) {
-    console.error('Upload error details:', error);
-    return NextResponse.json({ 
-      error: 'Upload failed', 
-      details: error instanceof Error ? error.message : 'Unknown error' 
-    }, { status: 500 });
+    return NextResponse.json({ url: result.secure_url, public_id: result.public_id });
+  } catch {
+    return serverError("The upload failed. Please try again.");
   }
 }

@@ -1,72 +1,103 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { I18nReady } from "@/components/site/i18n-ready";
+import { headScript } from "@/lib/head-script";
+import { siteDescription } from "@/lib/seo";
+import { site } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({
+const sans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const mono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Valentine Eze - Software Developer",
-  description: "Software Developer with 6+ years experience in full-stack development, cloud computing, and system architecture. Specializing in scalable web applications and infrastructure optimization.",
-  keywords: "Valentine Eze, Software Developer, Full Stack Developer, Cloud Computing, AWS, React, Node.js, System Architecture",
-  authors: [{ name: "Valentine Eze" }],
-  creator: "Valentine Eze",
-  publisher: "Valentine Eze",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://valentine.rexaconsult.com",
-    title: "Valentine Eze - Software Developer",
-    description: "Software Developer with 6+ years experience in full-stack development, cloud computing, and system architecture.",
-    siteName: "Valentine Eze Portfolio",
-    images: [
-      {
-        url: "/my.png",
-        width: 1200,
-        height: 630,
-        alt: "Valentine Eze - Software Developer",
-      },
+const serif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// A function rather than a constant, so the years of experience stay current.
+export async function generateMetadata(): Promise<Metadata> {
+  const title = `${site.name} — ${site.role}`;
+  const description = siteDescription();
+
+  return {
+    metadataBase: new URL(site.url),
+    title: { default: title, template: `%s — ${site.name}` },
+    description,
+    applicationName: site.name,
+    keywords: [
+      site.name,
+      "Senior Full-Stack Engineer",
+      "Software Engineer",
+      "Full-Stack Developer",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "AWS",
+      "Cloud Engineering",
+      "DevOps",
+      "System Architecture",
+      "Lagos",
+      "Nigeria",
+      "Remote",
     ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Valentine Eze - Software Developer",
-    description: "Software Developer with 6+ years experience in full-stack development, cloud computing, and system architecture.",
-    images: ["/my.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+    authors: [{ name: site.name, url: site.url }],
+    creator: site.name,
+    publisher: site.name,
+    category: "technology",
+    openGraph: {
+      type: "website",
+      locale: "en_GB",
+      siteName: site.name,
+      url: "/",
+      title,
+      description,
+    },
+    twitter: { card: "summary_large_image", title, description },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    },
+    formatDetection: { email: false, address: false, telephone: false },
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f2ed" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" },
+  ],
+  colorScheme: "light dark",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${sans.variable} ${mono.variable} ${serif.variable}`}
+    >
       <head>
-        <link rel="canonical" href="https://valentine.rexaconsult.com" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/my.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/my.png" />
-        <link rel="apple-touch-icon" href="/my.png" />
-        <link rel="shortcut icon" href="/my.png" />
+        {/* Applies the saved theme and language before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: headScript }} />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-        suppressHydrationWarning
-      >
+      <body className="bg-canvas text-ink antialiased" suppressHydrationWarning>
         {children}
+        <I18nReady />
       </body>
     </html>
   );

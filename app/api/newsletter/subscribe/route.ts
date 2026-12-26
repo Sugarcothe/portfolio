@@ -1,32 +1,34 @@
-import { NextRequest, NextResponse } from 'next/server';
-import clientPromise from '../../../../lib/mongodb';
+import { NextResponse } from "next/server";
+import { serverError } from "@/lib/auth";
+import { badRequest, isEmail, readJsonObject, serviceUnavailable, str } from "@/lib/http";
+import { CASE_INSENSITIVE, getSubscribersDb, isDatabaseConfigured } from "@/lib/mongodb";
+import { SUBSCRIBERS_COLLECTION } from "@/lib/newsletter";
 
-export async function POST(request: NextRequest) {
+const OK = { message: "Successfully subscribed" };
+
+export async function POST(request: Request) {
+  if (!isDatabaseConfigured()) return serviceUnavailable("Subscriptions are not available right now.");
+
+  const body = await readJsonObject(request);
+  if (!body) return badRequest("Invalid request body.");
+  // Honeypot: people never see this field, bots fill it in.
+  if (str(body.company)) return NextResponse.json(OK);
+
+  const email = str(body.email).toLowerCase();
+  if (!isEmail(email)) return badRequest("Please enter a valid email address.");
+
   try {
-    const { email } = await request.json();
-
-    if (!email) {
-      return NextResponse.json({ error: 'Email is required' }, { status: 400 });
-    }
-
-    const client = await clientPromise;
-    const db = client.db();
-    
-    // Check if email already exists
-    const existingSubscriber = await db.collection('subscribers').findOne({ email });
-    if (existingSubscriber) {
-      return NextResponse.json({ error: 'Email already subscribed' }, { status: 400 });
-    }
-
-    // Add new subscriber
-    await db.collection('subscribers').insertOne({
-      email,
-      subscribedAt: new Date(),
-      active: true
-    });
-
-    return NextResponse.json({ message: 'Successfully subscribed' });
-  } catch (error) {
-    return NextResponse.json({ error: 'Failed to subscribe' }, { status: 500 });
+    // Subscribing twice (or again after unsubscribing) simply keeps one active record,
+    // and the response never reveals whether an address was already on the list.
+    await (await getSubscribersDb())
+      .collection(SUBSCRIBERS_COLLECTION)
+      .updateOne(
+        { email },
+        { $set: { active: true }, $setOnInsert: { subscribedAt: new Date() }, $unset: { unsubscribedAt: "" } },
+        { upsert: true, collation: CASE_INSENSITIVE },
+      );
+    return NextResponse.json(OK);
+  } catch {
+    return serverError();
   }
 }

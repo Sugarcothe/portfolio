@@ -1,37 +1,38 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
-import clientPromise from "@/lib/mongodb";
+import { getJwtSecret, serverError, signAdminToken } from "@/lib/auth";
+import { badRequest, readJsonObject, serviceUnavailable, str } from "@/lib/http";
+import { CASE_INSENSITIVE, getDb, isDatabaseConfigured } from "@/lib/mongodb";
+
+/** Compared against when the e-mail is unknown, so both failures take the same time. */
+const DUMMY_HASH = "$2b$12$cQ63IloQmJTEdEC6sW5.u.D8QN3fTUxjYfS3isgaOfH57SCmNd9vy";
 
 export async function POST(request: Request) {
+  if (!isDatabaseConfigured()) return serviceUnavailable("The database is not configured.");
+  if (!getJwtSecret()) return serverError("Sign-in is not configured.");
+
+  const body = await readJsonObject(request);
+  const email = str(body?.email);
+  const password = typeof body?.password === "string" ? body.password : "";
+  if (!email || !password) return badRequest("Email and password required");
+
   try {
-    const { email, password } = await request.json();
-
-    if (!email || !password) {
-      return NextResponse.json({ error: "Email and password required" }, { status: 400 });
-    }
-
-    const client = await clientPromise;
-    const db = client.db("myprofilexyz");
-    
-    const user = await db.collection("users").findOne({ email });
-    if (!user) {
+    const user = await (await getDb())
+      .collection("users")
+      .findOne({ email }, { collation: CASE_INSENSITIVE });
+    const hash = typeof user?.password === "string" ? user.password : DUMMY_HASH;
+    const valid = await bcrypt.compare(password, hash);
+    if (!user || !valid) {
       return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
     }
 
-    const isValidPassword = await bcrypt.compare(password, user.password);
-    if (!isValidPassword) {
-      return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
-    }
-
-    const token = jwt.sign(
-      { userId: user._id, email: user.email },
-      process.env.JWT_SECRET!,
-      { expiresIn: "7d" }
-    );
-
-    return NextResponse.json({ token, message: "Login successful" }, { status: 200 });
-  } catch (error) {
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    const token = signAdminToken({
+      userId: user._id.toString(),
+      email: typeof user.email === "string" ? user.email : email,
+    });
+    if (!token) return serverError("Sign-in is not configured.");
+    return NextResponse.json({ token, message: "Login successful" });
+  } catch {
+    return serverError();
   }
 }

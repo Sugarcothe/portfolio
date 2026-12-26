@@ -1,20 +1,18 @@
 import { NextResponse } from "next/server";
-import clientPromise from "@/lib/mongodb";
+import { BLOG_COLLECTION } from "@/lib/blog";
+import { serverError } from "@/lib/auth";
+import { notFound, serviceUnavailable } from "@/lib/http";
+import { getDb, isDatabaseConfigured } from "@/lib/mongodb";
 
-export async function GET(request: Request, { params }: { params: Promise<{ slug: string }> }) {
+export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (!isDatabaseConfigured()) return serviceUnavailable("The database is not configured.");
   try {
-    const { slug } = await params;
-    const client = await clientPromise;
-    const db = client.db("myprofilexyz");
-    
-    const blog = await db.collection("blogs").findOne({ slug });
-
-    if (!blog) {
-      return NextResponse.json({ error: "Blog not found" }, { status: 404 });
-    }
-
-    return NextResponse.json({ blog }, { status: 200 });
-  } catch (error) {
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    const db = await getDb();
+    const blog = await db.collection(BLOG_COLLECTION).findOne({ slug });
+    if (!blog) return notFound("Blog not found");
+    return NextResponse.json({ blog });
+  } catch {
+    return serverError();
   }
 }
