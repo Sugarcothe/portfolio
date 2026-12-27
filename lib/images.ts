@@ -1,14 +1,16 @@
 /**
- * next/image only optimizes local files and the hosts allowed in next.config.ts
- * (Cloudinary, where the admin uploads covers). Any other address is shown as is
- * with `unoptimized`, instead of failing the render.
+ * Images are not sent through Vercel's image optimizer (next.config.ts sets
+ * `images.unoptimized`): it is a paid quota that answers 402 once used up, and
+ * then every picture on the site disappears.
+ *
+ * Local files in /public are already small WebP/PNG. Article covers live on
+ * Cloudinary, which can resize and compress them itself: `coverSrc` asks it for a
+ * web-sized, auto-format version. Any other address is returned as it is.
  */
-export function canOptimize(src: string): boolean {
-  if (src.startsWith("/")) return !src.startsWith("//");
-  try {
-    const url = new URL(src);
-    return url.protocol === "https:" && url.hostname === "res.cloudinary.com";
-  } catch {
-    return false;
-  }
+const CLOUDINARY_UPLOAD = /^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(.*)$/;
+
+export function coverSrc(src: string, width = 1600): string {
+  const match = CLOUDINARY_UPLOAD.exec(src);
+  if (!match) return src;
+  return `${match[1]}f_auto,q_auto,c_limit,w_${width}/${match[2]}`;
 }

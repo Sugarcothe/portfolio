@@ -11,7 +11,7 @@ import { HeroBackdrop } from "@/components/ui/page-hero";
 import { PostCard, PostMeta } from "@/components/ui/post-card";
 import { ShareButtons } from "@/components/ui/share-buttons";
 import type { PostSummary } from "@/lib/blog";
-import { canOptimize } from "@/lib/images";
+import { coverSrc } from "@/lib/images";
 import { useI18n } from "@/lib/i18n/client";
 import { site } from "@/lib/site";
 
@@ -93,12 +93,11 @@ export function ArticleView({ post, more, shareUrl, children }: ArticleViewProps
               style={riseDelay(300)}
             >
               <Image
-                src={post.imageUrl}
+                src={coverSrc(post.imageUrl, 2000)}
                 alt=""
                 fill
                 preload
                 sizes="(min-width: 1100px) 64rem, 100vw"
-                unoptimized={!canOptimize(post.imageUrl)}
                 className="object-cover"
               />
             </div>

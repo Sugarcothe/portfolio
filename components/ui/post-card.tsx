@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { PostSummary } from "@/lib/blog";
 import { formatDate } from "@/lib/format";
-import { canOptimize } from "@/lib/images";
+import { coverSrc } from "@/lib/images";
 import { useI18n } from "@/lib/i18n/client";
 import { fmt } from "@/lib/i18n/languages";
 
@@ -49,11 +49,10 @@ export function PostCard({ post, className = "" }: { post: PostSummary; classNam
       <div className="relative aspect-[16/9] overflow-hidden rounded-[1.1rem] border border-line bg-sunken">
         {post.imageUrl ? (
           <Image
-            src={post.imageUrl}
+            src={coverSrc(post.imageUrl, 900)}
             alt=""
             fill
             sizes="(min-width: 1024px) 26rem, (min-width: 768px) 50vw, 100vw"
-            unoptimized={!canOptimize(post.imageUrl)}
             className={`object-cover ${visual}`}
           />
         ) : (

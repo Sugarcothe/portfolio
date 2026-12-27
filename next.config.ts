@@ -14,10 +14,10 @@ const nextConfig: NextConfig = {
   turbopack: { root: path.resolve(__dirname) },
   outputFileTracingRoot: path.resolve(__dirname),
   images: {
-    // Article covers uploaded from the admin editor live on Cloudinary
-    // (see lib/images.ts, which keeps other hosts unoptimized).
-    remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
-    formats: ["image/avif", "image/webp"],
+    // Vercel's image optimizer is a paid quota (it answers 402 once used up), so
+    // images are served as they are; Cloudinary resizes article covers itself.
+    // See lib/images.ts.
+    unoptimized: true,
   },
   async redirects() {
     return [

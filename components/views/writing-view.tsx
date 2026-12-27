@@ -9,7 +9,7 @@ import { NewsletterCard } from "@/components/ui/newsletter-card";
 import { PageHero } from "@/components/ui/page-hero";
 import { PostCover, PostMeta } from "@/components/ui/post-card";
 import type { PostSummary } from "@/lib/blog";
-import { canOptimize } from "@/lib/images";
+import { coverSrc } from "@/lib/images";
 import { useI18n } from "@/lib/i18n/client";
 
 /** Older articles are listed this many at a time. */
@@ -100,12 +100,11 @@ function FeaturedPost({ post }: { post: PostSummary }) {
       <div className="relative aspect-[16/10] overflow-hidden rounded-[1.1rem] border border-line bg-sunken lg:col-span-7 lg:aspect-auto lg:min-h-[26rem]">
         {post.imageUrl ? (
           <Image
-            src={post.imageUrl}
+            src={coverSrc(post.imageUrl, 1400)}
             alt=""
             fill
             preload
             sizes="(min-width: 1024px) 44rem, 100vw"
-            unoptimized={!canOptimize(post.imageUrl)}
             className={`object-cover ${visual}`}
           />
         ) : (

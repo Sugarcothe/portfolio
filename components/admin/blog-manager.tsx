@@ -37,7 +37,7 @@ import {
   type AdminPost,
 } from "@/lib/admin-client";
 import { formatDate, readingMinutes, wordCount } from "@/lib/format";
-import { canOptimize } from "@/lib/images";
+import { coverSrc } from "@/lib/images";
 import { renderMarkdown } from "@/lib/markdown";
 import { fold, slugify } from "@/lib/slug";
 import { AdminPageHeader, EmptyState, FieldRow, LoadError, NoticeToast, useNotice, type Notice } from "./ui";
@@ -683,12 +683,11 @@ function Editor({ post, posts, onSaved, onCancel, onDirtyChange }: EditorProps) 
                 <div className="flex items-center gap-4">
                   <div className="relative aspect-[16/10] w-32 shrink-0 overflow-hidden rounded-lg bg-sunken sm:w-36">
                     <Image
-                      src={image}
+                      src={image.startsWith("blob:") ? image : coverSrc(image, 400)}
                       alt="Cover image preview"
                       fill
                       sizes="9rem"
                       className="object-cover"
-                      unoptimized={image.startsWith("blob:") || !canOptimize(image)}
                     />
                   </div>
                   <div className="min-w-0 flex-1">
